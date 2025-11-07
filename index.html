@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Paper Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 AI-Powered Exam Paper Generator</h1>
+        
+        {% if error %}
+        <div class="error">
+            <strong>Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+        
+        <form action="/generate" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="csv_file">📁 Upload CSV with Previous Questions:</label>
+                <input type="file" id="csv_file" name="csv_file" accept=".csv" required>
+                <small>CSV must have a 'question' column with previous questions</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="class_level">🏫 Class Level:</label>
+                <select id="class_level" name="class_level" required>
+                    <option value="">Select Class</option>
+                    {% for i in range(1, 13) %}
+                    <option value="{{ i }}">Class {{ i }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="duration">⏱️ Exam Duration:</label>
+                <select id="duration" name="duration" required>
+                    <option value="">Select Duration</option>
+                    <option value="45">45 Minutes</option>
+                    <option value="90">90 Minutes</option>
+                    <option value="180">180 Minutes</option>
+                </select>
+            </div>
+            
+           
+            
+            <button type="submit">Generate Exam Paper</button>
+        </form>
+        
+        <div class="info-box">
+            <h3>How it works:</h3>
+            <ul>
+                <li>Upload a CSV file with previous exam questions</li>
+                <li>Select class level and exam duration</li>
+                <li>AI generates a new exam paper with appropriate difficulty</li>
+                <li>Download your exam paper in multiple formats</li>
+            </ul>
+            
+            <h3>Question Distribution:</h3>
+            <table>
+                <tr>
+                    <th>Duration</th>
+                    <th>MCQ</th>
+                    <th>Fill</th>
+                    <th>TF</th>
+                    <th>Very Short</th>
+                    <th>Short</th>
+                    <th>Long</th>
+                    <th>Total</th>
+                </tr>
+                <tr>
+                    <td>45 min</td>
+                    <td>5</td>
+                    <td>3</td>
+                    <td>3</td>
+                    <td>3</td>
+                    <td>2</td>
+                    <td>1</td>
+                    <td>17</td>
+                </tr>
+                <tr>
+                    <td>90 min</td>
+                    <td>8</td>
+                    <td>5</td>
+                    <td>5</td>
+                    <td>5</td>
+                    <td>4</td>
+                    <td>2</td>
+                    <td>30</td>
+                </tr>
+                <tr>
+                    <td>180 min</td>
+                    <td>12</td>
+                    <td>8</td>
+                    <td>8</td>
+                    <td>8</td>
+                    <td>6</td>
+                    <td>4</td>
+                    <td>48</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

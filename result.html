@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generated Exam Paper</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Generated Exam Paper</h1>
+        <div class="paper-info">
+            <p><strong>Class:</strong> {{ class_level }}</p>
+            <p><strong>Duration:</strong> {{ duration }} minutes</p>
+        </div>
+        
+        <div class="download-options">
+            <h3>Download Options:</h3>
+            <div class="download-buttons">
+                <a href="{{ url_for('download', format='txt') }}" class="btn">Download as Text</a>
+                <a href="{{ url_for('download', format='pdf') }}" class="btn">Download as PDF</a>
+                <a href="{{ url_for('download', format='docx') }}" class="btn">Download as DOCX</a>
+            </div>
+        </div>
+        
+        <div class="exam-paper">
+            <pre>{{ paper_content }}</pre>
+        </div>
+        
+        <div class="action-buttons">
+            <a href="/" class="btn">Generate Another Paper</a>
+        </div>
+    </div>
+</body>
+</html>
